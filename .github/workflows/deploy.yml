@@ -16,13 +16,13 @@ jobs:
                 node-version: [24]
         steps:
           - name: Checkout Code
-            uses: actions/checkout@v7
+            uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
           - name: Install pnpm
-            uses: pnpm/action-setup@v6
+            uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
           - name: Use Node.js ${{ matrix.node-version }}
-            uses: actions/setup-node@v7
+            uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
             with:
                 node-version: ${{ matrix.node-version }}
                 cache: "pnpm"
@@ -34,13 +34,13 @@ jobs:
                 pnpm run lint:types
 
           - name: Configure AWS Credentials
-            uses: aws-actions/configure-aws-credentials@v6.3.0
+            uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
             with:
                 aws-region: us-east-1
                 role-to-assume: arn:aws:iam::464547670885:role/GitHub-Portfolio-Deploy
 
           - name: Get S3 Bucket Name from Secrets Manager
-            uses: aws-actions/aws-secretsmanager-get-secrets@v3
+            uses: aws-actions/aws-secretsmanager-get-secrets@bead814eeb03652a37ff9666716466c9148f14c5 # v4.0.1
             with:
                 secret-ids: |
                     , Portfolio_Deploy_Secrets
